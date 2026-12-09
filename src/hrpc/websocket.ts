@@ -158,11 +158,16 @@ export class WebSocketClient implements Request {
             path,
         )
         if (opt?.headers) {
-            const header = new Map<string, string[]>()
-            opt.headers.forEach((value: string, key: string): void => {
-                header.set(key, (header.get(key) || []).concat(value));
-            });
-            data.header = header
+            const headers = new Map<string, string[]>()
+
+            opt.headers.forEach((value, key) => {
+                const name = key.replace(/(^|-)([a-z])/g, (_, prefix, letter) =>
+                    prefix + letter.toUpperCase(),
+                )
+                headers.set(name, (headers.get(name) ?? []).concat(value))
+            })
+
+            data.header = headers
         }
         if (req instanceof Blob) {
             req = await req.arrayBuffer()
