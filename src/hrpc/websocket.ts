@@ -98,7 +98,10 @@ export class WebSocketClient {
         if (opt?.headers) {
             data.header = {}
             opt.headers.forEach((value: string, key: string, parent: Headers): void => {
-                data.header![key] = (data.header![key] || []).concat(value);
+                const name = key.replace(/(^|-)([a-z])/g, (_, prefix, letter) =>
+                    prefix + letter.toUpperCase(),
+                )
+                data.header![name] = (data.header![name] || []).concat(value);
             });
         }
         if (req instanceof Blob) {
