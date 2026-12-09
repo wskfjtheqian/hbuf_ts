@@ -325,7 +325,11 @@ var hbuf = (() => {
       if (opt?.headers) {
         data.header = {};
         opt.headers.forEach((value, key, parent) => {
-          data.header[key] = (data.header[key] || []).concat(value);
+          const name = key.replace(
+            /(^|-)([a-z])/g,
+            (_, prefix, letter) => prefix + letter.toUpperCase()
+          );
+          data.header[name] = (data.header[name] || []).concat(value);
         });
       }
       if (req instanceof Blob) {
